@@ -1,4 +1,5 @@
 import numpy as np
+from scipy.stats import zscore
 from _processing import extract_band, decimate
 
 freq_bands = {
@@ -13,7 +14,6 @@ freq_bands = {
 def PCE (W):
     Cov = np.cov(W)
     eigenvalues, _ = np.linalg.eigh(Cov)
-    M = len(eigenvalues)
     eigenvalues_norm = eigenvalues / sum(eigenvalues)
     
     PCE = - np.sum(eigenvalues_norm * np.log2(eigenvalues_norm)) / np.log2(len(eigenvalues_norm))
