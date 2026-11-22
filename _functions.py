@@ -1,8 +1,8 @@
 import numpy as np
 
 def pooled_std(x : np.ndarray, y : np.ndarray) -> float:
-    var_x = np.var(x)
-    var_y = np.var(y)
+    var_x = np.var(x, ddof=1)
+    var_y = np.var(y, ddof=1)
     n_x = len(x)
     n_y = len(y)
 

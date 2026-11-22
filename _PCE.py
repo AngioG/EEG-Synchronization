@@ -26,30 +26,32 @@ def short_term_PCE(eeg : np.ndarray, Fs = 500,
     if do_decimate:
         eeg = decimate(eeg)
         Fs = 100
-    if window_size <= 0 or window_size * Fs > eeg.shape[1]:
+    
+    window_samples = int(round(window_size * Fs))  
+    if window_samples <= 0 or window_samples > eeg.shape[1]:
+        window_samples = eeg.shape[1]
         step = int(eeg.shape[1])
-    elif overlap == 0 or overlap > window_size:
-        step = int(np.floor(window_size * Fs))
+    elif overlap <= 0 or overlap > window_size:
+        step = int(np.floor(window_samples))
     else:
         step = int(np.floor((window_size - overlap) * Fs))
+        
     n = int(np.floor(eeg.shape[1] // step))
     pce = []
     for i in range(n):
         start = int(i * step)
-        windowed = eeg[:, start:start+step]
+        windowed = eeg[:, start:start+window_samples]
         pce.append(PCE(windowed)[0])
     return pce
 
 def PCE_by_band(eeg : np.ndarray, bands : list[str] = list(freq_bands.keys()),
                 Fs = 500, window_size : float = 0, do_decimate = False):
-    if do_decimate:
-        eeg = decimate(eeg)
-        Fs = 100
     PCEs = []
     for name in bands:
         filtered = extract_band(eeg, name, Fs=Fs)
         if window_size > 0:
-            pce = np.mean(short_term_PCE(filtered, Fs, window_size))
+            pce = np.mean(short_term_PCE(filtered, Fs, window_size,
+                                         do_decimate = do_decimate))
         else: 
             pce, _ = PCE(filtered)
         PCEs.append({

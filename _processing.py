@@ -27,7 +27,7 @@ def decimate(signal: np.ndarray, target_Fs = 100, Fs = 500):
     N_new = int(signal.shape[1] // w_size)
     new = np.zeros((signal.shape[0], N_new))
 
-    for i in range(N_new-1):
+    for i in range(N_new):
         partial = signal[:, i*w_size : (i+1) * w_size]
         new[:, i] = np.mean(partial, axis = 1)
 
