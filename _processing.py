@@ -44,7 +44,7 @@ def surrogate(signal : np.ndarray, n = 10):
             -np.pi, np.pi, size=SIGNAL.shape
         )
         random_phases[:, 0] = 0
-        # Nyquist component must also remain real for even-length signals
+
         if signal.shape[1] % 2 == 0:
             random_phases[:, -1] = 0
 
